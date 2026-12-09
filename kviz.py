@@ -1,30 +1,30 @@
 otazky = [
     {
-        "otazka": "Co znamená zkratka CPU?",
+        "otazka": "najdi slovo s písmenem (j)",
         "moznosti": {
-            "a": "Centrální procesorová jednotka",
-            "b": "Paměť počítače",
-            "c": "Program pro internet",
-        },
-        "spravna_odpoved": "a",
-    },
-    {
-        "otazka": "Jak se nazývá základní jednotka informace?",
-        "moznosti": {
-            "a": "Metr",
-            "b": "Bit",
-            "c": "Liter",
+            "a": "ne",
+            "b": "--> jo <--",
+            "c": "ne",
         },
         "spravna_odpoved": "b",
     },
     {
-        "otazka": "Který program slouží k psaní textu?",
+        "otazka": "De ti OPS?",
         "moznosti": {
-            "a": "Textový editor",
-            "b": "Kalkulačka",
-            "c": "Antivirový program",
+            "a": "ano",
+            "b": "trochu",
+            "c": "ne",
         },
-        "spravna_odpoved": "a",
+        "spravna_odpoved": "c",
+    },
+    {
+        "otazka": "jseš chytrý?",
+        "moznosti": {
+            "a": "ano",
+            "b": "nevim",
+            "c": "ne",
+        },
+        "spravna_odpoved": "b",
     },
 ]
 
@@ -40,7 +40,7 @@ for polozka in otazky:
 
     odpoved = input("Zadej písmeno odpovědi (a, b nebo c): ")
 
-    if odpoved == polozka["spravna_odpoved"]:
+    if odpoved.lower() == polozka["spravna_odpoved"]:
         print("Správně!")
         skore = skore + 1
     else:
@@ -49,3 +49,11 @@ for polozka in otazky:
     print()
 
 print("Získal/a jsi " + str(skore) + " ze " + str(maximalni_skore) + " bodů.")
+if skore == maximalni_skore:
+    print("Good boy")
+elif maximalni_skore -1 <= skore <= maximalni_skore:
+    print("skoro")
+elif maximalni_skore -3 <= skore <= maximalni_skore -1:  
+    print("Bad Boy")
+elif maximalni_skore -3 <= skore <= maximalni_skore -3:
+    print("no coment")
